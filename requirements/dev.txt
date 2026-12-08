@@ -309,6 +309,10 @@ django-structlog==10.0.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
+django-test-migrations==1.7.0
+    # via
+    #   -c requirements/ci.txt
+    #   -r requirements/ci.txt
 django-timeline-logger==5.0.0
     # via
     #   -c requirements/ci.txt
