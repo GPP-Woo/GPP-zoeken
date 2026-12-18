@@ -19,7 +19,7 @@ attrs==25.4.0
     #   jsonschema
     #   referencing
 backports-zstd==1.3.0
-    # via pyzstd
+    # via py7zr
 billiard==4.2.4
     # via celery
 boltons==25.0.0
@@ -246,7 +246,7 @@ psycopg==3.3.2
     # via open-api-framework
 psycopg-binary==3.3.2
     # via psycopg
-py7zr==0.22.0
+py7zr==1.1.4
     # via -r requirements/base.in
 pybcj==1.0.7
     # via py7zr
@@ -266,7 +266,7 @@ pyjwt==2.15.1
     # via zgw-consumers
 pyopenssl==26.5.1
     # via webauthn
-pyppmd==1.1.1
+pyppmd==1.3.3
     # via py7zr
 python-dateutil==2.9.0.post0
     # via
@@ -291,8 +291,6 @@ pyyaml==6.0.3
     # via
     #   drf-spectacular
     #   pydantic-settings
-pyzstd==0.19.1
-    # via py7zr
 qrcode==8.2
     # via django-two-factor-auth
 redis==7.1.0
@@ -345,7 +343,6 @@ typing-extensions==4.15.0
     #   pydantic-core
     #   pydantic-settings
     #   pyopenssl
-    #   pyzstd
     #   referencing
     #   typing-inspection
     #   zgw-consumers

@@ -48,7 +48,7 @@ backports-zstd==1.3.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-    #   pyzstd
+    #   py7zr
 beautifulsoup4==4.15.0
     # via
     #   -c requirements/ci.txt
@@ -546,7 +546,7 @@ psycopg-binary==3.3.2
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   psycopg
-py7zr==0.22.0
+py7zr==1.1.4
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -597,7 +597,7 @@ pyopenssl==26.5.1
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   webauthn
-pyppmd==1.1.1
+pyppmd==1.3.3
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -649,11 +649,6 @@ pyyaml==6.0.3
     #   drf-spectacular
     #   pydantic-settings
     #   vcrpy
-pyzstd==0.19.1
-    # via
-    #   -c requirements/ci.txt
-    #   -r requirements/ci.txt
-    #   py7zr
 qrcode==8.2
     # via
     #   -c requirements/ci.txt
@@ -837,7 +832,6 @@ typing-extensions==4.15.0
     #   pydantic-settings
     #   pyopenssl
     #   pyright
-    #   pyzstd
     #   referencing
     #   typing-inspection
     #   zgw-consumers
