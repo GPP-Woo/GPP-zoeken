@@ -76,6 +76,19 @@ def handle_request(param):
                 temp_zip.getvalue(),
                 mimetype="application/x-7z-compressed",
             )
+        case "empty7zip":
+            empty_7z_bytes = (
+                b"\x37\x7a\xbc\xaf\x27\x1c"  # Signature
+                b"\x00\x04"  # Version 0.4
+                b"\x8d\x9b\xd5\x0f"  # CRC32 of the next 20 zero bytes
+                + b"\x00"
+                * 20  # Offset (8B) + Size (8B) + Header CRC (4B)
+            )
+
+            return Response(
+                empty_7z_bytes,
+                mimetype="application/x-7z-compressed",
+            )
 
         case _:
             return Response(f"Document '{param}'", mimetype="text/plain")
