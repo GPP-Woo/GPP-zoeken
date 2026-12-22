@@ -26,8 +26,8 @@ from .factories import (
 class SearchApiAccessTest(APITestCase):
     def test_api_with_wrong_credentials_blocks_access(self):
         url = reverse_lazy("api:search")
-        no_permission_token = TokenAuthFactory.create(permissions=[]).token
-        write_token = TokenAuthFactory.create(write_permission=True).token
+        no_permission_token = TokenAuthFactory.create(permissions=[]).raw_token
+        write_token = TokenAuthFactory.create(write_permission=True).raw_token
 
         with self.subTest("no token given"):
             response = self.client.post(url)

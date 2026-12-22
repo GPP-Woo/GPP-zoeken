@@ -311,6 +311,10 @@ django-stubs-ext==5.2.9
     # via
     #   -r requirements/type-checking.in
     #   django-stubs
+django-test-migrations==1.7.0
+    # via
+    #   -c requirements/ci.txt
+    #   -r requirements/ci.txt
 django-timeline-logger==5.0.0
     # via
     #   -c requirements/ci.txt

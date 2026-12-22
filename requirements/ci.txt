@@ -280,6 +280,8 @@ django-structlog==10.0.0
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
+django-test-migrations==1.7.0
+    # via -r requirements/test-tools.in
 django-timeline-logger==5.0.0
     # via
     #   -c requirements/base.txt
