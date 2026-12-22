@@ -27,6 +27,7 @@ The backend contains the storage and exposes the API.
    =============== ===========
    Backend version API version
    =============== ===========
+   2.3.0           1.2.0
    2.2.2           1.2.0
    2.2.1           1.2.0
    2.2.0           1.2.0

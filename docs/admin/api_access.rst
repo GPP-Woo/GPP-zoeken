@@ -15,8 +15,8 @@ Toelichting
 ~~~~~~~~~~~
 
 Het GPP-Zoeken biedt een API aan voor andere applicaties (zoals de GPP-publicatiebank en het GPP-burgerportaal) om
-te koppelen. Hiermee kunnen o.a. publicaties en documenten aangeboden worden ter indexering. 
-Ook kunnen hier op basis van een zoekvraag relevante zoekresultaten worden opgehaald. 
+te koppelen. Hiermee kunnen o.a. publicaties en documenten aangeboden worden ter indexering.
+Ook kunnen hier op basis van een zoekvraag relevante zoekresultaten worden opgehaald.
 Dergelijke APIs dienen beveiligd te worden zodat enkel bedoelde applicaties toegang hebben, ook als
 het openbare publicaties betreft.
 
@@ -32,19 +32,23 @@ Beheerscherm
 In het beheerscherm van de applicatie-API-keys zie je een lijst van applicaties die
 toegang hebben. De contactgegevens (indien bekend) worden afgebeeld.
 
-De eerste kolom bevat de API-key zelf - deze moet je instellen bij de applicatie die
-wenst te koppelen met het GPP-Zoeken.
+De API-key zelf wordt nergens getoond. GPP-Zoeken bewaart alleen een hash van de
+sleutel en kan hem daarom niet meer laten zien. Vul daarom altijd de
+contactgegevens in: zonder die gegevens zie je alleen wanneer een API-key is aangemaakt.
 
 Op het beheerscherm zijn de volgende acties mogelijk:
 
 * Rechtboven zit een knop **applicatie-api-key toevoegen** waarmee je een (nieuwe)
-  applicatie toegang kan geven.
+  applicatie toegang kan geven. Na het opslaan zie je de API-key één keer: klik op
+  **API key:** om hem uit te klappen. Stel deze meteen in bij de applicatie die wenst te
+  koppelen met het GPP-Zoeken. Ben je de sleutel kwijt, maak dan een nieuwe
+  applicatie-API-key aan en verwijder de oude.
 * Er is een bulk-actie om API-sleutels te verwijderen. Hiermee wordt onmiddellijk de
   toegang ingetrokken.
 
 **API-key bewerken**
 
-Wanneer je het token aanklikt, dan opent een scherm met nadere details. Hier zie je:
+Wanneer je een applicatie aanklikt, dan opent een scherm met nadere details. Hier zie je:
 
 * **Alle gegevens**. Deze lichten we hieronder toe.
 * Rechtsboven een knop **Geschiedenis**. Deze toont de beheer-handelingen die vanuit de
@@ -64,8 +68,6 @@ velden **dikgedrukt** weergegeven.
   GPP-Publicatiebank.
 * ``E-mail``. E-mailadres van de contactpersoon.
 * ``Telefoonnummer``. Telefoonnummer van de contactpersoon.
-* ``Token``. De API-key zelf. Deze wordt gegenereerd bij het aanmaken van de
-  applicatie-API-key.
 
 Wat te doen als een API-key onbedoeld uitlekt?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -75,19 +77,19 @@ wordt. Het is belangrijk om dan zo snel mogelijk misbruik te voorkomen:
 
 **Als je de gebruiker bent van de API-key**
 
-Neem contact op met de beheerders van het GPP-Zoeken. Vermeld hierbij om welk
-token het gaat, en vanaf welk moment dat deze niet meer veilig was. Je krijgt nadere
-instructies van de GPP-Zoeken-beheerder.
+Neem contact op met de beheerders van het GPP-Zoeken. Vermeld hierbij om welke
+applicatie en contactpersoon het gaat, en vanaf welk moment de API-key niet meer veilig
+was. Stuur de API-key zelf niet mee. Je krijgt nadere instructies van de
+GPP-Zoeken-beheerder.
 
 **Als je beheerder bent van het GPP-Zoeken**
 
 De volgorde van de acties is afhankelijk of je door de gebruiker van de API-key
 geïnformeerd bent of niet. Stem in ieder geval af met je contactpersoon! Zorg dat je
-weet (of een schatting hebt) wanneer de API-key gelekt is, zodat je hiermee logs kan
-analyseren.
+weet (of een schatting hebt) wanneer de API-key gelekt is.
 
 * Navigeer in de beheeromgeving naar **API-toegang** > **Applicatie-API-keys**
-* Klik de gelekte API key aan om de details te openen
+* Klik de applicatie met de gelekte API-key aan om de details te openen
 * Verwijder de rechten door op de kruisjes te klikken, en sla de gegevens op met
   "Opslaan en opnieuw bewerken".
 * Neem contact op met de tegenpartij en informeer hen van de situatie/ondernomen acties.
@@ -95,11 +97,4 @@ analyseren.
 Het intrekken van de rechten zorgt ervoor dat er geen misbruik meer (kan) gemaakt
 worden.
 
-* Controleer de audit-logs om te achterhalen of er misbruik gemaakt is. Navigeer
-  hiervoor naar **Logging** > **(audit)log items**.
-* Het is vooral interessant om logs te analyseren vanaf het tijdstip dat de API-key
-  gelekt is.
-
-Als er geen verdachte acties in de logs te zien zijn, dan kan je een nieuwe
-applicatie-API-key aanmaken en het nieuwe token terugcommuniceren naar de gebruiker van
-de API.
+Maak daarna een nieuwe applicatie-API-key aan en geef deze aan de gebruiker van de API.
