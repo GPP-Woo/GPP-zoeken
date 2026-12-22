@@ -97,6 +97,7 @@ linkcheck_ignore = [
     # our changelog generates many such links that slow down the link checks :)
     r"https://github\.com/GPP-Woo/GPP-zoeken/issues/[0-9]+",
     r"https://(www\.)?npmjs\.com.*",  # IP/UA blocking...
+    r"https://petstore\.swagger\.io/",  # 403 for GitHub Actions runners
 ]
 
 extlinks = {
