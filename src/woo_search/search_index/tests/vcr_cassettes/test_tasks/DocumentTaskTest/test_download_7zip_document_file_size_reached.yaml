@@ -5,39 +5,37 @@ interactions:
       Accept:
       - '*/*'
       Accept-Encoding:
-      - gzip, deflate, br
+      - gzip, deflate, br, zstd
       Audit-Remarks:
       - download document for indexing.
       Audit-User-ID:
       - GPP-Zoeken
       Audit-User-Representation:
       - GGP-Zoeken (system)
-      Authorization:
-      - Token insecure
       Connection:
       - keep-alive
       User-Agent:
-      - python-requests/2.32.4
+      - python-requests/2.33.1
     method: GET
     uri: http://localhost/document/smol7zip
   response:
     body:
       string: !!binary |
-        N3q8ryccAASCA14EhwAAAAAAAAAVAAAAAAAAAE4jwEbgAfgADl0AOhlKzh2tQkj/27vqYAAA4ACE
-        AGldAACBMweuD89dLwwHsMPaKtdYZKyzeM5U3jfNm7yEfvJr/uhY+Ft1ku+mQJvM9GojVCOY6jD9
-        PivXFhyMxE0I8rMVT+Z2BErxexAbxfv5goPzQaonZab7+fdKcnmD/113XJYrYP167apMtQAXBhYB
-        CXEABwsBAAEhIQEYDICFAAA=
+        N3q8ryccAAQw1YWZigAAAAAAAAAVAAAAAAAAAFj+mTzgAfgADl0AOhlKzh2tQkj/27vqYAAA4ACE
+        AGxdAACBMweuD89dLwwHsMPaKtdYZKyzeM5U3jfNm7yEfvJr/uhY+Ft1ku+mQJvM9GojVCOY6jD9
+        PivXFhyMxE0I8rMVT+Z2BErxexAbxfv5goPzQvEwKV9bTUrq0Ohq3Zps7t1sKQ8LlfK23wAAAAAX
+        BhYBCXQABwsBAAEhIQEYDICFAAA=
     headers:
       Connection:
       - close
       Content-Length:
-      - '188'
+      - '191'
       Content-Type:
       - application/x-7z-compressed
       Date:
-      - Tue, 26 Aug 2025 14:48:29 GMT
+      - Tue, 22 Dec 2026 12:47:50 GMT
       Server:
-      - Werkzeug/3.1.3 Python/3.12.11
+      - Werkzeug/3.1.9 Python/3.12.16
     status:
       code: 200
       message: OK
@@ -53,9 +51,9 @@ interactions:
       content-type:
       - application/vnd.elasticsearch+json; compatible-with=8
       user-agent:
-      - elasticsearch-dsl-py/8.17.1
+      - elasticsearch-dsl-py/8.19.3
       x-elastic-client-meta:
-      - es=8.17.1,py=3.12.6,t=8.17.0,ur=2.5.0
+      - es=8.19.3,py=3.12.7,t=8.17.1,ur=2.8.0
     method: PUT
     uri: http://localhost:9201/document/_doc/d9fe4844-bdf8-4d66-b613-4efa71598105?pipeline=document_attachment&refresh=wait_for
   response:
@@ -81,9 +79,9 @@ interactions:
       connection:
       - keep-alive
       user-agent:
-      - elasticsearch-py/8.17.1 (Python/3.12.6; elastic-transport/8.17.0)
+      - elasticsearch-py/8.19.3 (Python/3.12.7; elastic-transport/8.17.1)
       x-elastic-client-meta:
-      - es=8.17.1,py=3.12.6,t=8.17.0,ur=2.5.0
+      - es=8.19.3,py=3.12.7,t=8.17.1,ur=2.8.0
     method: GET
     uri: http://localhost:9201/document/_doc/d9fe4844-bdf8-4d66-b613-4efa71598105
   response:
