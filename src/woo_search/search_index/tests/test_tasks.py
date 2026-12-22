@@ -1,4 +1,6 @@
+import tempfile
 from datetime import UTC, date, datetime
+from pathlib import Path
 
 from django.test import override_settings
 
@@ -26,6 +28,26 @@ from .factories import (
 
 
 class DocumentTaskTest(VCRMixin, ElasticSearchTestCase):
+    def setUp(self):
+        super().setUp()
+        self.temp_files_before = set(Path(tempfile.gettempdir()).iterdir())
+
+    def tearDown(self):
+        try:
+            new_files = (
+                set(Path(tempfile.gettempdir()).iterdir()) - self.temp_files_before
+            )
+
+            for file in new_files:
+                if file.is_file():
+                    self.assertEqual(
+                        file.stat().st_size,
+                        0,
+                        f"Temporary file is not empty: {file}",
+                    )
+        finally:
+            super().tearDown()
+
     def test_index_document_roundtrip(self):
         document_uuid = "0095704d-4216-4de3-83d2-20dba551b0dc"
 
@@ -738,6 +760,44 @@ class DocumentTaskTest(VCRMixin, ElasticSearchTestCase):
 
         # test that only files up to 5 bytes get indexed - the second file is discarded
         self.assertEqual(len(doc_source["document_data"]), 1)
+
+    def test_download_7zip_empty_document(self):
+        ServiceFactory.create(for_download_url_mock_service=True)
+        document_uuid = "d9fe4844-bdf8-4d66-b613-4efa71598105"
+
+        index_document(
+            uuid=document_uuid,
+            publicatie="d481bea6-335b-4d90-9b27-ac49f7196633",
+            informatie_categorieen=[
+                {"uuid": "3c42a70a-d81d-4143-91d1-ebf62ac8b597", "naam": "WOO"}
+            ],
+            identifiers=["kenmerk"],
+            onderwerpen=[
+                {
+                    "uuid": "31e893cc-1669-4d01-9118-fc404d21c0d7",
+                    "officiele_titel": "Inspanning",
+                },
+            ],
+            publisher={
+                "uuid": "f8b2b355-1d6e-4c1a-ba18-565f422997da",
+                "naam": "Utrecht",
+            },
+            officiele_titel="A test document",
+            verkorte_titel="A document",
+            omschrijving="Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+            creatiedatum=date(2026, 1, 1),
+            registratiedatum=datetime(2026, 1, 5, 12, 0, 0, tzinfo=UTC),
+            gepubliceerd_op=datetime(2026, 1, 5, 12, 0, 0, tzinfo=UTC),
+            laatst_gewijzigd_datum=datetime(2026, 1, 5, 12, 0, 0, tzinfo=UTC),
+            download_url="http://localhost/document/empty7zip",
+            file_size=32,
+        )
+
+        # verify that it's indexed
+        with get_client() as client:
+            doc_source = client.get(index="document", id=document_uuid)["_source"]
+
+        self.assertNotIn("document_data", doc_source)
 
     def test_full_document_text_index_without_service_configured(self):
         document_uuid = "e62db63f-9e99-41a4-88a9-be9cc3d7509a"

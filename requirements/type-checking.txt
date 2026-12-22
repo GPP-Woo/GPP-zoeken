@@ -48,8 +48,8 @@ backports-zstd==1.3.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-    #   pyzstd
-beautifulsoup4==4.14.3
+    #   py7zr
+beautifulsoup4==4.15.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -128,7 +128,7 @@ coverage==7.13.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-cryptography==46.0.7
+cryptography==50.0.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -142,7 +142,7 @@ cssselect==1.4.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   pyquery
-django==5.2.18
+django==5.2.20
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -329,7 +329,7 @@ django-webtest==1.9.14
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-djangorestframework==3.16.1
+djangorestframework==3.18.3
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -420,7 +420,7 @@ humanize==4.15.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   flower
-idna==3.11
+idna==3.22
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -546,7 +546,7 @@ psycopg-binary==3.3.2
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   psycopg
-py7zr==0.22.0
+py7zr==1.1.4
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -576,7 +576,7 @@ pydantic-core==2.41.5
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   pydantic
-pydantic-settings==2.12.0
+pydantic-settings==2.16.4
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -587,17 +587,17 @@ pygments==2.20.0
     #   -r requirements/ci.txt
     #   sphinx
     #   sphinx-tabs
-pyjwt==2.12.1
+pyjwt==2.15.1
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   zgw-consumers
-pyopenssl==26.0.0
+pyopenssl==26.5.1
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   webauthn
-pyppmd==1.1.1
+pyppmd==1.3.3
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -649,11 +649,6 @@ pyyaml==6.0.3
     #   drf-spectacular
     #   pydantic-settings
     #   vcrpy
-pyzstd==0.19.1
-    # via
-    #   -c requirements/ci.txt
-    #   -r requirements/ci.txt
-    #   py7zr
 qrcode==8.2
     # via
     #   -c requirements/ci.txt
@@ -732,7 +727,7 @@ snowballstemmer==3.0.1
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   sphinx
-soupsieve==2.8.3
+soupsieve==4.1.5
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -787,7 +782,7 @@ sphinxcontrib-serializinghtml==2.0.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   sphinx
-sqlparse==0.5.5
+sqlparse==0.6.1
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -807,7 +802,7 @@ texttable==1.7.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   py7zr
-tornado==6.6
+tornado==6.6.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -834,9 +829,9 @@ typing-extensions==4.15.0
     #   psycopg
     #   pydantic
     #   pydantic-core
+    #   pydantic-settings
     #   pyopenssl
     #   pyright
-    #   pyzstd
     #   referencing
     #   typing-inspection
     #   zgw-consumers
@@ -874,7 +869,7 @@ uwsgi==2.0.31
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-vcrpy==8.1.1
+vcrpy==8.5.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -900,7 +895,7 @@ webauthn==2.7.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   django-two-factor-auth
-webob==1.8.9
+webob==1.8.11
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt

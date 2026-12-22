@@ -4,6 +4,7 @@ import warnings
 import zipfile
 from collections.abc import Callable, Iterator
 from datetime import date, datetime
+from tempfile import SpooledTemporaryFile
 from typing import IO, TypedDict
 
 from django.conf import settings
@@ -13,6 +14,7 @@ import py7zr
 import requests
 import structlog
 from elasticsearch import NotFoundError
+from py7zr.io import Py7zIO, WriterFactory
 from zgw_consumers.client import build_client
 from zgw_consumers.models import Service
 
@@ -36,6 +38,40 @@ type NestedDocumentData = list[DocumentData]
 type FileMeta = tuple[IO[bytes], int]
 
 
+class _SpooledIO(Py7zIO):
+    """In memory while small, on disk above FILE_UPLOAD_MAX_MEMORY_SIZE."""
+
+    def __init__(self) -> None:
+        self.file = SpooledTemporaryFile(max_size=settings.FILE_UPLOAD_MAX_MEMORY_SIZE)
+        self._size = 0
+
+    def write(self, s: bytes | bytearray) -> int:
+        self._size += len(s)
+        return self.file.write(s)
+
+    def read(self, size: int | None = None) -> bytes:
+        return self.file.read(-1 if size is None else size)
+
+    def seek(self, offset: int, whence: int = 0) -> int:
+        return self.file.seek(offset, whence)
+
+    def flush(self) -> None:
+        self.file.flush()
+
+    def size(self) -> int:
+        return self._size
+
+
+class _SpooledIOFactory(WriterFactory):
+    def __init__(self) -> None:
+        self.products: list[_SpooledIO] = []
+
+    def create(self, filename: str) -> Py7zIO:
+        product = _SpooledIO()
+        self.products.append(product)
+        return product
+
+
 def _iter_zip_content(document_file: io.BytesIO) -> Iterator[FileMeta]:
     with zipfile.ZipFile(file=document_file, mode="r") as zip_file:
         for info in zip_file.infolist():
@@ -44,14 +80,14 @@ def _iter_zip_content(document_file: io.BytesIO) -> Iterator[FileMeta]:
 
 
 def _iter_7z_content(document_file: io.BytesIO) -> Iterator[FileMeta]:
-    with py7zr.SevenZipFile(document_file, mode="r") as zip_file:
-        if not (zip_file_dict := zip_file.readall()):
-            return
-        filesizes: dict[str, int] = {
-            file_info.filename: file_info.uncompressed for file_info in zip_file.list()
-        }
-        for name, file in zip_file_dict.items():
-            yield file, filesizes[name]
+    factory = _SpooledIOFactory()
+
+    with py7zr.SevenZipFile(document_file, mode="r") as archive:
+        archive.extractall(factory=factory)
+
+    for product in factory.products:
+        with product.file as file:
+            yield file, product.size()
 
 
 def _extract_documents(
