@@ -15,8 +15,8 @@ Toelichting
 ~~~~~~~~~~~
 
 Het GPP-Zoeken biedt een API aan voor andere applicaties (zoals de GPP-publicatiebank en het GPP-burgerportaal) om
-te koppelen. Hiermee kunnen o.a. publicaties en documenten aangeboden worden ter indexering. 
-Ook kunnen hier op basis van een zoekvraag relevante zoekresultaten worden opgehaald. 
+te koppelen. Hiermee kunnen o.a. publicaties en documenten aangeboden worden ter indexering.
+Ook kunnen hier op basis van een zoekvraag relevante zoekresultaten worden opgehaald.
 Dergelijke APIs dienen beveiligd te worden zodat enkel bedoelde applicaties toegang hebben, ook als
 het openbare publicaties betreft.
 
@@ -83,8 +83,7 @@ instructies van de GPP-Zoeken-beheerder.
 
 De volgorde van de acties is afhankelijk of je door de gebruiker van de API-key
 geïnformeerd bent of niet. Stem in ieder geval af met je contactpersoon! Zorg dat je
-weet (of een schatting hebt) wanneer de API-key gelekt is, zodat je hiermee logs kan
-analyseren.
+weet (of een schatting hebt) wanneer de API-key gelekt is
 
 * Navigeer in de beheeromgeving naar **API-toegang** > **Applicatie-API-keys**
 * Klik de gelekte API key aan om de details te openen
@@ -94,12 +93,3 @@ analyseren.
 
 Het intrekken van de rechten zorgt ervoor dat er geen misbruik meer (kan) gemaakt
 worden.
-
-* Controleer de audit-logs om te achterhalen of er misbruik gemaakt is. Navigeer
-  hiervoor naar **Logging** > **(audit)log items**.
-* Het is vooral interessant om logs te analyseren vanaf het tijdstip dat de API-key
-  gelekt is.
-
-Als er geen verdachte acties in de logs te zien zijn, dan kan je een nieuwe
-applicatie-API-key aanmaken en het nieuwe token terugcommuniceren naar de gebruiker van
-de API.
