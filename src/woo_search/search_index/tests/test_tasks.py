@@ -1,4 +1,6 @@
+import tempfile
 from datetime import UTC, date, datetime
+from pathlib import Path
 
 from django.test import override_settings
 
@@ -26,6 +28,26 @@ from .factories import (
 
 
 class DocumentTaskTest(VCRMixin, ElasticSearchTestCase):
+    def setUp(self):
+        super().setUp()
+        self.temp_files_before = set(Path(tempfile.gettempdir()).iterdir())
+
+    def tearDown(self):
+        try:
+            new_files = (
+                set(Path(tempfile.gettempdir()).iterdir()) - self.temp_files_before
+            )
+
+            for file in new_files:
+                if file.is_file():
+                    self.assertEqual(
+                        file.stat().st_size,
+                        0,
+                        f"Temporary file is not empty: {file}",
+                    )
+        finally:
+            super().tearDown()
+
     def test_index_document_roundtrip(self):
         document_uuid = "0095704d-4216-4de3-83d2-20dba551b0dc"
 
